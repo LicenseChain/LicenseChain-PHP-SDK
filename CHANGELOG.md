@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-12-30
+
+- Added `activate` and `deactivate` helpers for `POST /v1/licenses/activate` and `POST /v1/licenses/deactivate`.
 - README PHP badge aligned to 8.2+; added `phpunit.xml.dist`; CI also runs on `dev`.
 
 ## [1.0.3] - 2026-10-12
