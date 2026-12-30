@@ -161,6 +161,24 @@ try {
 }
 ```
 
+### Device Activation
+
+Products set to explicit activation require the device to activate before verification succeeds. Store the returned `activationToken`; deactivation needs it.
+
+```php
+$licenses = $client->getLicenses();
+
+// Activate this device (hardware ID defaults to this machine when omitted)
+$activation = $licenses->activate('LICENSE-KEY-HERE', null, 'Office laptop');
+echo "Activation token: " . $activation['activationToken'] . "\n";
+
+// Verify as usual once the device is activated
+$valid = $licenses->validate('LICENSE-KEY-HERE');
+
+// Release the device, for example before moving to a new machine
+$licenses->deactivate('LICENSE-KEY-HERE', $activation['activationToken']);
+```
+
 ### Webhook Integration
 
 ```php
