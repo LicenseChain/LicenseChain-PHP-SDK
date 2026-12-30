@@ -2,6 +2,8 @@
 
 namespace LicenseChain;
 
+use LicenseChain\Exceptions\ValidationException;
+
 class Utils
 {
     /**

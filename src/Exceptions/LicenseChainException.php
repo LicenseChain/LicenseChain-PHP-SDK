@@ -7,7 +7,7 @@ namespace LicenseChain\Exceptions;
  */
 class LicenseChainException extends \Exception
 {
-    protected ?string $code = null;
+    protected ?string $errorCode = null;
     protected ?int $statusCode = null;
     protected array $details = [];
 
@@ -18,14 +18,14 @@ class LicenseChainException extends \Exception
         array $details = []
     ) {
         parent::__construct($message);
-        $this->code = $code;
+        $this->errorCode = $code;
         $this->statusCode = $statusCode;
         $this->details = $details;
     }
 
     public function getErrorCode(): ?string
     {
-        return $this->code;
+        return $this->errorCode;
     }
 
     public function getStatusCode(): ?int
@@ -42,7 +42,7 @@ class LicenseChainException extends \Exception
     {
         return [
             'message' => $this->getMessage(),
-            'code' => $this->code,
+            'code' => $this->errorCode,
             'status_code' => $this->statusCode,
             'details' => $this->details,
         ];
