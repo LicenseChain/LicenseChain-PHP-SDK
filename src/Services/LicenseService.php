@@ -87,6 +87,39 @@ class LicenseService
         return $this->client->post('/licenses/verify', $body);
     }
 
+
+    /**
+     * Bind this device with POST /licenses/activate.
+     * Retrying the same key and device returns the same activationToken.
+     */
+    public function activate(string $licenseKey, ?string $hwuid = null, ?string $label = null): array
+    {
+        Utils::validateNotEmpty($licenseKey, 'license_key');
+        $body = ['key' => $licenseKey];
+        if ($hwuid !== null && trim($hwuid) !== '') {
+            $body['hwuid'] = trim($hwuid);
+        } else {
+            $raw = sprintf('licensechain|php|%s|%s|%s', gethostname() ?: 'unknown', php_uname('s'), php_uname('m'));
+            $body['hwuid'] = hash('sha256', $raw);
+        }
+        if ($label !== null && trim($label) !== '') {
+            $body['label'] = trim($label);
+        }
+        return $this->client->post('/licenses/activate', $body);
+    }
+
+    /** Release a device activated by activate(), using its activationToken. */
+    public function deactivate(string $licenseKey, string $activationToken, ?string $hwuid = null): array
+    {
+        Utils::validateNotEmpty($licenseKey, 'license_key');
+        Utils::validateNotEmpty($activationToken, 'activation_token');
+        $body = ['key' => $licenseKey, 'activationToken' => $activationToken];
+        if ($hwuid !== null && trim($hwuid) !== '') {
+            $body['hwuid'] = trim($hwuid);
+        }
+        return $this->client->post('/licenses/deactivate', $body);
+    }
+
     public function listUserLicenses(string $userId, ?int $page = null, ?int $limit = null): array
     {
         Utils::validateNotEmpty($userId, 'user_id');
